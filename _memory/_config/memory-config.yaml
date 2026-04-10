@@ -1,0 +1,172 @@
+# Venture Vault — Memory System Configuration
+# Controls agent behavior, consolidation schedules, and integration settings
+
+system:
+  version: "1.0.0"
+  created: "2026-03-24"
+
+# Memory layer settings
+layers:
+  short_term:
+    max_age_days: 7
+    auto_promote: true
+    promotion_target: episodic
+
+  episodic:
+    naming: "YYYY-MM-DD-HHmm-slug.md"
+    required_frontmatter:
+      - title
+      - type
+      - date
+      - agent
+      - sources
+      - tags
+    types:
+      - research-run
+      - conversation
+      - decision
+      - event
+      - milestone
+
+  long_term:
+    consolidation_schedule: "weekly"
+    consolidation_day: "sunday"
+    min_episodic_entries: 3  # minimum entries before consolidation triggers
+
+  semantic:
+    entity_types:
+      - person
+      - company
+      - product
+      - market
+      - technology
+      - competitor
+    relationship_types:
+      - competitor-of
+      - partner-with
+      - acquired-by
+      - invests-in
+      - uses-technology
+      - targets-market
+
+  procedural:
+    auto_learn: true  # agents can save successful workflows automatically
+
+# Research agent configuration
+research:
+  default_sources:
+    - exa-ai
+    - parallel-ai
+  max_concurrent_searches: 3
+  always_log: true
+  output_to:
+    primary: "episodic/research-runs"
+    entities: "semantic/entities"
+    facts: "semantic/facts"
+
+# Integration configurations
+integrations:
+  exa_ai:
+    enabled: true
+    api_env_var: "EXA_API_KEY"
+    default_num_results: 10
+    search_types:
+      - neural
+      - keyword
+      - auto
+    log_dir: "integrations/exa-ai"
+
+  parallel_ai:
+    enabled: true
+    api_env_var: "PARALLEL_API_KEY"
+    default_depth: "deep"
+    log_dir: "integrations/parallel-ai"
+
+  ga4:
+    enabled: true
+    api_env_var: "GA4_CREDENTIALS"
+    property_id_env: "GA4_PROPERTY_ID"
+    sync_schedule: "daily"
+    metrics:
+      - activeUsers
+      - sessions
+      - conversions
+      - bounceRate
+      - avgSessionDuration
+    dimensions:
+      - date
+      - source
+      - medium
+      - country
+      - deviceCategory
+    snapshot_dir: "analytics/_snapshots"
+    log_dir: "integrations/ga4"
+
+  cdp:
+    enabled: false
+    platform: "segment"  # segment | rudderstack | mparticle
+    api_env_var: "CDP_API_KEY"
+    log_dir: "integrations/cdp"
+
+  mixpanel:
+    enabled: false
+    api_env_var: "MIXPANEL_API_KEY"
+    project_id_env: "MIXPANEL_PROJECT_ID"
+    log_dir: "integrations/mixpanel"
+
+  segment:
+    enabled: false
+    api_env_var: "SEGMENT_API_KEY"
+    workspace_env: "SEGMENT_WORKSPACE"
+    log_dir: "integrations/segment"
+
+  hubspot:
+    enabled: false
+    api_env_var: "HUBSPOT_API_KEY"
+    sync_objects:
+      - contacts
+      - companies
+      - deals
+      - tickets
+    log_dir: "integrations/hubspot"
+
+  salesforce:
+    enabled: false
+    api_env_var: "SALESFORCE_API_KEY"
+    instance_env: "SALESFORCE_INSTANCE"
+    log_dir: "integrations/salesforce"
+
+  intercom:
+    enabled: false
+    api_env_var: "INTERCOM_API_KEY"
+    sync_types:
+      - conversations
+      - contacts
+      - tags
+    log_dir: "integrations/intercom"
+
+  zendesk:
+    enabled: false
+    api_env_var: "ZENDESK_API_KEY"
+    subdomain_env: "ZENDESK_SUBDOMAIN"
+    sync_types:
+      - tickets
+      - users
+      - satisfaction_ratings
+    log_dir: "integrations/zendesk"
+
+# Consolidation settings
+consolidation:
+  schedule: "weekly"
+  min_entries_threshold: 5
+  confidence_threshold: "medium"
+  auto_archive_promoted: false
+  dedup_strategy: "merge"  # merge | keep-latest | keep-all
+
+# Logging
+logging:
+  level: "info"
+  log_all_api_calls: true
+  log_dir: "integrations/_logs"
+  naming: "YYYY-MM-DD-integration-action.md"
+  retention_days: 90

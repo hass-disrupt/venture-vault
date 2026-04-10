@@ -1,0 +1,10 @@
+# drift-map.yaml — Maps code/spec paths to docs they should stay in sync with
+# When a file matching a code_glob is committed, CI flags corresponding doc_paths
+# for drift review.
+
+mappings: []
+  # Example:
+  # - code_glob: "specs/features/goal-creation/**"
+  #   doc_paths:
+  #     - "04-Product/PRDs/YYYY-MM-DD-goal-creation-wizard/"
+  #   owner: cpo

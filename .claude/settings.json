@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Write",
+      "Edit",
+      "Bash(npm run *)",
+      "Bash(npx *)",
+      "Bash(pnpm *)",
+      "Bash(turbo *)",
+      "Bash(git *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(cat *)",
+      "Bash(mkdir *)",
+      "Bash(cp *)",
+      "Bash(mv *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(git push --force)"
+    ]
+  },
+  "mcpServers": {
+    "parallel-ai": {
+      "description": "Parallel.ai MCP for deep research, market analysis, competitor intelligence, content research, and SEO analysis",
+      "note": "Configure connection URL/API key per your parallel.ai account"
+    },
+    "refero-design": {
+      "description": "Refero.design MCP for design inspiration, UI pattern research, component benchmarking, and design system analysis",
+      "note": "Configure connection URL/API key per your refero.design account"
+    },
+    "exa-ai": {
+      "description": "exa.ai MCP for semantic web search, neural content discovery, and similar-page finding for research agents",
+      "note": "Set EXA_API_KEY in your environment. See: https://docs.exa.ai/reference/getting-started"
+    }
+  }
+}

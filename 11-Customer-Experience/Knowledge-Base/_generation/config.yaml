@@ -1,0 +1,24 @@
+# KB Generation Configuration
+---
+generator:
+  agent: kb-generator
+  tone: friendly-professional
+  audience: end-user
+  reading_level: grade-8
+
+templates_dir: "../_templates/"
+
+review:
+  required: true
+  auto_approve_updates: false
+  reviewer: cx-lead
+
+publish:
+  format: markdown
+  frontmatter: true
+  max_length_words: 1500
+  include_related: true
+
+retirement:
+  auto_retire_days: null
+  retire_on_feature_removal: true

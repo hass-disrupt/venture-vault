@@ -1,0 +1,50 @@
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Editors
+.vscode/
+.idea/
+*.sublime-*
+
+# Node / Turborepo
+node_modules/
+.turbo/
+dist/
+build/
+.next/
+out/
+coverage/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Secrets — never commit
+*.pem
+*.key
+secrets/
+credentials.json
+
+# Agent & vault working state
+_scratch/
+.auto-memory/
+.claude/local/
+*.tmp
+
+# Python (if any skills use it)
+__pycache__/
+*.pyc
+.venv/
+venv/

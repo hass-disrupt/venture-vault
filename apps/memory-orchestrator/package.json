@@ -1,0 +1,33 @@
+{
+  "name": "@venture-vault/memory-orchestrator",
+  "version": "1.0.0",
+  "description": "Hybrid memory orchestrator — Claude Agent SDK + Next.js chat UI + external integrations",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "start": "next start --port 3100",
+    "orchestrate": "tsx src/agents/orchestrator.ts",
+    "research": "tsx src/agents/research-runner.ts",
+    "ingest": "tsx src/agents/ingest-runner.ts",
+    "consolidate": "tsx src/agents/consolidation-runner.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.80.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "exa-js": "^1.0.0",
+    "zod": "^3.23.0",
+    "date-fns": "^4.1.0",
+    "gray-matter": "^4.0.3",
+    "glob": "^11.0.0",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

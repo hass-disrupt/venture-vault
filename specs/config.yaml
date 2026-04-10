@@ -1,0 +1,26 @@
+# SDD Configuration
+# Project rules and scope for Spec-Driven Development
+
+project:
+  name: ""
+  version: "0.1.0"
+
+sdd:
+  modes:
+    - standard    # Full spec → test → impl flow
+    - fluid       # Iterative for exploratory work
+    - explore     # Discovery, no spec required
+
+  commit_prefixes:
+    - "[spec]"    # Spec change
+    - "[test]"    # Test addition/change
+    - "[impl]"    # Implementation
+    - "[fix]"     # Bug fix
+    - "[refactor]" # No behavior change
+    - "[explore]" # Exploration
+
+  enforcement:
+    require_spec_before_test: true
+    require_test_before_impl: true
+    require_changelog_on_spec: true
+    require_changelog_on_impl: true

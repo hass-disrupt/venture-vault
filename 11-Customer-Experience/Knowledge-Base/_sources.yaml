@@ -1,0 +1,10 @@
+# Maps internal venture docs to the KB articles they should generate or update.
+# This is the heart of the KB generation system.
+---
+mappings: []
+  # Example:
+  # - source: "04-Product/Features/auth-sso.md"
+  #   target: "Published/getting-started/setting-up-sso.md"
+  #   template: how-to
+  #   trigger: on_change
+  #   category: getting-started
